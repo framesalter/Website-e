@@ -138,7 +138,7 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
 .hero {
   position: relative;
   display: flex;
-  min-height: min(820px, 100svh);
+  min-height: 100svh;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
@@ -147,6 +147,7 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
     radial-gradient(ellipse at 52% 43%, rgba(245, 245, 245, 0.22), transparent 23%),
     radial-gradient(ellipse at 50% 100%, rgba(190, 190, 190, 0.13), transparent 44%),
     linear-gradient(155deg, #090909 10%, #1a1a1b 48%, #080808 100%);
+  cursor: pointer;
 }
 
 .hero::before, .hero::after {
@@ -189,13 +190,41 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
   margin: auto;
   padding-block: 70px;
   text-align: center;
+  animation: lockscreen-arrive 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: 120ms;
+  transition: opacity 560ms ease, filter 560ms ease, transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+.hero-topline, .hero-bottom {
+  animation: lockscreen-arrive 700ms ease-out backwards;
+  transition: opacity 560ms ease, filter 560ms ease, transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-topline { animation-delay: 80ms; }
+.hero-bottom { animation-delay: 420ms; }
+
+@keyframes lockscreen-arrive {
+  from { opacity: 0; filter: blur(7px); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.hero.is-unlocking .hero-copy,
+.hero.is-unlocking .hero-topline,
+.hero.is-unlocking .hero-bottom {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-22px);
+}
+.hero.is-unlocking .hero-glow {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.08);
+}
+.hero-glow { transition: opacity 600ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
 
 .eyebrow, .section-marker { margin: 0; font-size: 9px; letter-spacing: 0.2em; }
 .eyebrow { color: #c7c7c5; }
 .hero h1 {
   margin: 23px 0 15px;
-  font-size: clamp(72px, 15vw, 210px);
+  font-size: clamp(68px, 13vw, 185px);
   font-weight: 400;
   letter-spacing: -0.085em;
   line-height: 0.83;
@@ -358,6 +387,8 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
 .media-heading .section-marker { margin-bottom: 30px; color: #555553; }
 .media-heading h2 { margin-bottom: 18px; }
 .media-heading > p:last-child { color: #4e4e4c; }
+.final-product { min-width: 0; border: 1px solid rgba(0, 0, 0, 0.38); background: #e8e8e6; }
+.final-product img { display: block; width: 100%; height: auto; }
 .media-placeholder {
   position: relative;
   display: flex;
@@ -407,10 +438,11 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
 /* Keep the editorial layout readable on narrow screens. */
 @media (max-width: 700px) {
   :root { --page-gutter: 22px; }
-  .hero { min-height: 690px; padding-top: 125px; }
+  .hero { min-height: max(570px, 100svh); padding-top: 105px; }
+  .hero-copy { padding-block: 35px; }
   .hero-topline, .hero-bottom { font-size: 8px; }
   .hero-bottom > span:last-child { display: none; }
-  .hero h1 { font-size: clamp(68px, 19vw, 130px); }
+  .hero h1 { font-size: clamp(64px, 16vw, 112px); }
   .intro { grid-template-columns: 1fr; gap: 28px; }
   .intro-aside { justify-self: start; text-align: left; }
   .story-row, .story-row--reverse { grid-template-columns: 1fr; gap: 45px; margin-bottom: 115px; }
@@ -425,16 +457,26 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
 @media (max-width: 900px) and (max-height: 500px) {
   .hero {
     min-height: 100svh;
-    padding-top: 85px;
-    padding-bottom: 20px;
+    padding-top: 70px;
+    padding-bottom: 12px;
   }
-  .hero-copy { padding-block: 20px; }
-  .hero h1 { margin: 14px 0 8px; font-size: clamp(58px, 12vw, 100px); }
-  .hero-description { margin-top: 12px; }
+  .hero-copy { padding-block: 0; }
+  .hero h1 { margin: 10px 0 6px; font-size: clamp(50px, 9.5vw, 78px); }
+  .hero-description { margin-top: 8px; }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  .hero { padding-top: 100px; padding-bottom: 20px; }
+  .hero-copy { padding-block: 24px; }
+  .hero h1 { margin-top: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="question-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".52" stop-color="#aaa"/>
+      <stop offset="1" stop-color="#111"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 22a12 12 0 1 1 19 9.7c-5.3 3.8-7 5.2-7 10.3" fill="none" stroke="url(#question-gradient)" stroke-linecap="square" stroke-width="7"/>
+  <circle cx="32" cy="53" r="4" fill="url(#question-gradient)"/>
+</svg>
